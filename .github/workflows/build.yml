@@ -10,6 +10,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: 8.7 }
       - run: unzip -q TecladoMoto-GitHub.zip
+      - name: Corrigir on Int
+        run: |
+          F=TecladoMoto/app/src/main/java/com/example/motokeyboard/KeyboardView.kt
+          grep -q 'def: Int' "$F" || sed -i '/private fun on(k: String, def: Boolean = true)/a\    private fun on(k: String, def: Int): Int = ime.prefs.getInt(k, def)' "$F"
       - run: cd TecladoMoto && gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
